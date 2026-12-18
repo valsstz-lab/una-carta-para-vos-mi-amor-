@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080608">
+<title>Para el amor de mi vida ♡</title>
+<style>
+  :root {
+    --bg: #080608;
+    --panel: #130b10;
+    --red: #ff365d;
+    --red-soft: #ff6b88;
+    --pink: #ff9bb5;
+    --text: #f7dfe7;
+    --muted: #d7aab8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); background: var(--bg);
+    font-family: Georgia, "Times New Roman", serif; line-height: 1.85;
+    overflow-x: hidden;
+  }
+  #heart-rain {
+    position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+    z-index: 0; contain: strict;
+  }
+  .falling-heart {
+    position: absolute; top: -12vh; user-select: none;
+    animation: fall linear forwards; filter: drop-shadow(0 0 7px rgba(255,54,93,.25));
+    will-change: transform;
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0,-5vh,0) rotate(0deg); opacity: 0; }
+    10% { opacity: .9; }
+    90% { opacity: .85; }
+    100% { transform: translate3d(var(--drift),115vh,0) rotate(360deg); opacity: 0; }
+  }
+  .hero, main, footer { position: relative; z-index: 1; }
+  .hero {
+    min-height: 78vh; display: grid; place-items: center; text-align: center;
+    padding: 5rem 1.4rem 4rem;
+    background: radial-gradient(ellipse at center, rgba(120,10,39,.22), transparent 65%);
+  }
+  .hero-inner { max-width: 760px; animation: appear 1.1s ease both; }
+  .eyebrow {
+    color: var(--pink); text-transform: uppercase; letter-spacing: .24em;
+    font: 600 .72rem/1.5 Arial, sans-serif;
+  }
+  h1 {
+    color: var(--red); font-size: clamp(2.6rem, 8vw, 5.4rem);
+    font-weight: 400; line-height: 1.12; margin: 1.2rem 0;
+    text-shadow: 0 0 28px rgba(255,54,93,.2);
+  }
+  .hero-heart { color: var(--pink); font-size: 2rem; }
+  .intro { max-width: 650px; margin: 0 auto; font-size: 1.12rem; color: var(--muted); }
+  .scroll-note {
+    display: inline-block; margin-top: 3.5rem; color: var(--pink);
+    font: .75rem Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  }
+  main { width: min(790px, calc(100% - 2rem)); margin: 0 auto 5rem; }
+  .letter {
+    background: rgba(19,11,16,.91); border: 1px solid rgba(255,54,93,.23);
+    border-radius: 22px; padding: clamp(1.5rem, 5vw, 3.5rem);
+    box-shadow: 0 18px 65px rgba(0,0,0,.4), 0 0 35px rgba(120,10,39,.08);
+    backdrop-filter: blur(5px);
+  }
+  .section { padding: 1rem 0 2.2rem; }
+  .section + .section { border-top: 1px solid rgba(255,107,136,.18); padding-top: 2.5rem; }
+  h2 {
+    text-align: center; color: var(--red); font-weight: 400;
+    font-size: clamp(1.65rem, 5vw, 2.25rem); margin: 0 0 1.7rem;
+    text-shadow: 0 0 18px rgba(255,54,93,.16);
+  }
+  h2::after { content: "♡"; display: block; color: var(--pink); font-size: 1.1rem; margin-top: .25rem; }
+  p { margin: 0 0 1.25rem; font-size: 1.06rem; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+  .closing {
+    text-align: center; padding: 3rem 1rem 1rem; color: var(--pink); font-size: 1.3rem;
+  }
+  .closing span { display: block; color: var(--red); font-size: 2rem; margin-top: .7rem; }
+  .counter-wrap {
+    margin: 3rem auto 0; max-width: 680px; text-align: center;
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid rgba(255,54,93,.35); border-radius: 22px;
+    background: linear-gradient(145deg, rgba(35,9,19,.96), rgba(15,9,13,.96));
+    box-shadow: 0 0 45px rgba(255,54,93,.09);
+  }
+  .counter-label {
+    color: var(--pink); text-transform: uppercase; letter-spacing: .2em;
+    font: .72rem Arial, sans-serif;
+  }
+  .counter-title { color: var(--red); font-size: clamp(1.6rem,5vw,2.2rem); font-weight: 400; margin: .65rem 0 1.4rem; }
+  .counter {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem;
+  }
+  .unit {
+    padding: .85rem .25rem; border-radius: 13px;
+    background: rgba(255,255,255,.035); border: 1px solid rgba(255,155,181,.13);
+  }
+  .number { display: block; color: #fff; font: 600 clamp(1.45rem,5vw,2.25rem)/1.2 Arial,sans-serif; font-variant-numeric: tabular-nums; }
+  .unit-label { color: var(--pink); font: .68rem Arial,sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+  .since { color: var(--muted); font-size: .9rem; margin-top: 1.2rem; }
+  footer { text-align: center; padding: 2rem 1rem 2.5rem; color: #9e6578; font: .72rem Arial,sans-serif; letter-spacing: .08em; }
+  @keyframes appear { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:translateY(0)} }
+  @media (max-width: 520px) {
+    .hero { min-height: 70vh; }
+    .letter { border-radius: 16px; }
+    p { font-size: 1rem; line-height: 1.8; }
+    .counter { gap: .4rem; }
+    .unit-label { font-size: .58rem; letter-spacing: .04em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div id="heart-rain" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Una carta hecha con amor</div>
+    <h1>Para el amor<br>de mi vida ♡</h1>
+    <div class="hero-heart">♥</div>
+    <p class="intro">Hay personas que llegan a nuestra vida y la hacen más bonita. Vos sos esa persona para mí.</p>
+    <div class="scroll-note">Deslizá para leer ↓</div>
+  </div>
+</header>
+
+<main>
+  <article class="letter">
+    <section class="section">
+      <p>Amor hiciste que mi vida sea un mejor lugar, has hecho que me sienta mejor conmigo misma y con los otros, me hiciste mejorar como persona.</p>
+      <p>Cuando nadie más estaba a mi lado vos estuviste ahí ayudándome dándome amor, comprensión y cariño..</p>
+    </section>
+
+    <section class="section">
+      <h2>Sos todo lo que nesesito en este mundo.</h2>
+      <p>Quiero q sepas que eres el amor de mi vida,la luz que me ilumina todo los días, eres la persona más especial y hermosa que e conocido, tus ojos me incandilan por la belleza de ellos, tu carita me hace sonrojar de lo preciosa q estas, tu cuerpo también es precioso, tu labios, tu sonrisa, tus manos y todo de ti es hermosa mire donde mire..</p>
+    </section>
+
+    <section class="section">
+      <h2>Estar con vos..</h2>
+      <p>Obio q me encanta pasar tiempo con vos, hablar con vos me alegra el día me pone feliz de solo escribirte de solo pensar en reírme con vos mientras decimos estupideces me sale una sonrisa jsjsjs.</p>
+      <p>El estar con vos compartiendo es una explosión de amor a mi corazón, saber q ahí alguien que me ama y me quiere como vos en gace muy contenta, y me pensar que hace algunos meses yo pensaba que nunca Hiba a conocer a alguien que me amara, en el pasado pensaba que el amor no existe siempre envidiaba el amor de los demás porque yo no lo podia tener, pero llegaste tu con tu personalidad,tu forma de actuar,tu forma de hablar y tu hermosa presencia..</p>
+    </section>
+
+    <section class="section">
+      <h2>Lo que siento por vos</h2>
+      <p>Es difícil explicar todo lo que siento por vos sin quedarme corta con las palabras, porque me haces sentir tantas cosas por vos que se me hace imposible no quedarme corta.</p>
+      <p>Desde que llegaste. me llenaste de emoción la vida, Me encanta compartir momentos y tiempo con vos, hablar de cualquier cosa hasta la madrugada y reírnos juntas toda la noche, simplemente estando una a la otra.</p>
+      <p>Quiero q entiendas lo mucho que te quiero por lo que sos para mi, con tus cosas buenas, "tus defectos", tus virtudes, tus altas y tus bajas. Nunca e esperado q seas perfecta, solo quiero que seas vos misma, porque yo me enamore de esa personita competitiva, egocéntrica, caprichosa, preciosa mujer.</p>
+      <p>Nunca me voy a cansar de decirte lo mucho q te amo y te quiero, cada día me enamoras más mi vida, te adoro más y te quiero más.</p>
+      <p>Es increíble cómo pasa el tiempo, hace no mucho te estaba conociendo y ahora ya casi un año juntas, ya no me imagino una vida sin vos, el tiempo pasa y solo me da la razón, tenerte a mi lado es el regalo que nunca espere pero siempre soñe y en esta navidad aunque no tenga regalo ya me en dado el mejor del mundo. es tu cariño, tus besos, tus caricias, tu forma de amar y tu amor sos el regalo perfecto</p>
+    </section>
+
+    <div class="closing">
+      Con todo mi amor, para vos.
+      <span>♥</span>
+    </div>
+  </article>
+
+  <section class="counter-wrap" aria-live="off">
+    <div class="counter-label">Desde el 7 de junio de 2026</div>
+    <h2 class="counter-title">Nuestro tiempo juntas ♡</h2>
+    <div class="counter">
+      <div class="unit"><span class="number" id="days">000</span><span class="unit-label">Días</span></div>
+      <div class="unit"><span class="number" id="hours">00</span><span class="unit-label">Horas</span></div>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="unit-label">Minutos</span></div>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="unit-label">Segundos</span></div>
+    </div>
+    <div class="since">Y cada segundo, un poquito más de amor. ❤️</div>
+  </section>
+</main>
+
+<footer>HECHO CON AMOR ♡</footer>
+
+<script>
+  // Fecha de inicio: 7 de junio de 2026, a las 00:00 (hora de Argentina).
+  const startDate = new Date("2026-06-07T00:00:00-03:00").getTime();
+  const pad = n => String(n).padStart(2, "0");
+
+  function updateCounter() {
+    let diff = Math.max(0, Date.now() - startDate);
+    const days = Math.floor(diff / 86400000);
+    diff %= 86400000;
+    const hours = Math.floor(diff / 3600000);
+    diff %= 3600000;
+    const minutes = Math.floor(diff / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById("days").textContent = String(days).padStart(3, "0");
+    document.getElementById("hours").textContent = pad(hours);
+    document.getElementById("minutes").textContent = pad(minutes);
+    document.getElementById("seconds").textContent = pad(seconds);
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  const heartRain = document.getElementById("heart-rain");
+  const hearts = ["❤️", "🩷", "💗", "💖", "💕", "💘", "💓", "💞"];
+  function makeHeart() {
+    const heart = document.createElement("span");
+    heart.className = "falling-heart";
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (13 + Math.random() * 17) + "px";
+    heart.style.animationDuration = (8 + Math.random() * 8) + "s";
+    heart.style.setProperty("--drift", (Math.random() * 130 - 65) + "px");
+    heartRain.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove());
+  }
+  for (let i = 0; i < 18; i++) {
+    setTimeout(makeHeart, i * 350);
+  }
+  setInterval(makeHeart, 550);
+</script>
+</body>
+</html>
